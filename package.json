@@ -1,0 +1,14 @@
+{
+  "name": "conn",
+  "private": true,
+  "description": "Conn: one place to command your fleet of AI bots. The server lives in server/.",
+  "scripts": {
+    "postinstall": "npm install --prefix server",
+    "start": "npm start --prefix server",
+    "test": "npm test --prefix server",
+    "demo": "npm run demo --prefix server",
+    "setup": "npm run setup --prefix server",
+    "owner": "npm run owner --prefix server --",
+    "test:worker": "npm run test:worker --prefix server"
+  }
+}

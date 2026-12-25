@@ -1,0 +1,12 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "url-with-password"
+description = "Address with a user and password written inside it"
+regex = '''[a-zA-Z][a-zA-Z0-9+.-]*://[^\s:/@'"]+:[^\s@/'"$<{]{4,}@'''
+
+[[rules]]
+id = "bearer-literal"
+description = "Bearer token written as a literal"
+regex = '''(?i)bearer\s+[a-z0-9_\-\.=]{20,}'''

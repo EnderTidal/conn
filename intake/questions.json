@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "updated": "2026-12-22",
+  "about": "Intake questions any commander AI can use to interview a business owner. Each answer is saved as a suggested Business Profile fact. Nothing is used by a bot until the owner approves it.",
+  "how_to_ask": [
+    "Ask one question at a time, in plain words.",
+    "Skip a question the owner does not want to answer. Never push.",
+    "Never ask for passwords, bank or card numbers. Conn refuses them.",
+    "Save each answer with conn_intake_answer as soon as you have it."
+  ],
+  "groups": [
+    {
+      "id": "what",
+      "title": "What the business is and does",
+      "questions": [
+        { "id": "business_name", "fact": "business_name", "sensitivity": "public", "text": "What is the name customers know your business by?" },
+        { "id": "legal_name", "fact": "legal_name", "sensitivity": "internal", "text": "What is the legal name and business type, such as an LLC?" },
+        { "id": "business_type", "fact": "business_type", "sensitivity": "public", "text": "What kind of business is it, in a few words? For example: plumbing, roofing, bakery, bookkeeping." },
+        { "id": "services", "fact": "services", "sensitivity": "public", "text": "What are your main services or products? List the ones that bring in the most money first." },
+        { "id": "prices", "fact": "services_and_prices", "sensitivity": "internal", "text": "How do you price your main services? Rough ranges are fine." },
+        { "id": "service_area", "fact": "service_area", "sensitivity": "public", "text": "Where do you work? Towns, a radius, or online only." },
+        { "id": "hours", "fact": "business_hours", "sensitivity": "public", "text": "What are your hours, including weekends and after-hours calls?" },
+        { "id": "policies", "fact": "policies", "sensitivity": "internal", "text": "What policies do customers ask about most? For example: deposits, refunds, warranties, cancellations." }
+      ]
+    },
+    {
+      "id": "who",
+      "title": "Who the business is",
+      "questions": [
+        { "id": "owner", "fact": "owner_name", "sensitivity": "internal", "text": "Who owns the business, and who makes the final call on customer issues?" },
+        { "id": "team", "fact": "team", "sensitivity": "internal", "text": "Who else works here, and what does each person handle? Roles are enough; no personal details." },
+        { "id": "customers", "fact": "ideal_customer", "sensitivity": "internal", "text": "Who are your best customers? Homeowners, businesses, a certain age or area?" },
+        { "id": "lead_sources", "fact": "lead_sources", "sensitivity": "internal", "text": "How do new customers find you today? For example: Google, referrals, Facebook, yard signs." },
+        { "id": "voice", "fact": "tone_of_voice", "sensitivity": "public", "text": "How should messages from your business sound? Friendly, formal, short, local? Share a message you liked if you have one." },
+        { "id": "contact", "fact": "contact_details", "sensitivity": "public", "text": "What phone, email and address should customers use?" }
+      ]
+    },
+    {
+      "id": "research",
+      "title": "Where to research the business",
+      "questions": [
+        { "id": "website", "fact": "research_website", "sensitivity": "public", "text": "What is your website address, if you have one?" },
+        { "id": "google_profile", "fact": "research_google_profile", "sensitivity": "public", "text": "Do you have a Google Business Profile? What name or link does it show?" },
+        { "id": "reviews", "fact": "research_review_sites", "sensitivity": "public", "text": "Where do customers leave reviews? For example: Google, Yelp, Facebook, Angi, Nextdoor." },
+        { "id": "socials", "fact": "research_social_pages", "sensitivity": "public", "text": "Which social pages does the business have?" },
+        { "id": "licensing", "fact": "research_licensing", "sensitivity": "internal", "text": "Which state or trade licenses do you hold, and where can they be looked up? The license number can wait for the owner to enter it directly." }
+      ]
+    },
+    {
+      "id": "setup",
+      "title": "What AI setup fits",
+      "questions": [
+        { "id": "time_sinks", "fact": "ai_time_sinks", "sensitivity": "internal", "text": "What routine work eats the most of your week?" },
+        { "id": "jobs_wanted", "fact": "ai_jobs_wanted", "sensitivity": "internal", "text": "Which jobs would you hand to a bot first? For example: lead follow-up, quotes, review replies, scheduling, invoices, social posts, research." },
+        { "id": "bots_now", "fact": "ai_bots_now", "sensitivity": "internal", "text": "How many Grok Bots or other AI helpers do you run today, and what does each one do?" },
+        { "id": "never_do", "fact": "ai_never_do", "sensitivity": "internal", "text": "What must a bot never do without asking you first?" },
+        { "id": "comfort", "fact": "ai_comfort", "sensitivity": "internal", "text": "How much should bots do alone at first: only point things out, draft for you to send, or act after your OK?" }
+      ]
+    }
+  ],
+  "research_guide": {
+    "about": "How a commander AI researches a business before or after the interview. Every finding is a suggestion until the owner approves it.",
+    "rules": [
+      "Public sources only. Never sign in, sign up, fill a form or contact anyone.",
+      "Write the web address next to every finding.",
+      "Save findings with conn_intake_answer, using the matching question id and the address as the source.",
+      "When two sources disagree, save both and let the owner pick."
+    ],
+    "where_to_look": [
+      { "source": "The business website", "look_for": "services, prices, hours, service area, tone of voice" },
+      { "source": "Google Business Profile and Maps", "look_for": "hours, phone, address, categories, review count and rating" },
+      { "source": "Review sites", "look_for": "what customers praise and complain about, how fast the owner replies" },
+      { "source": "Social pages", "look_for": "how often they post, what gets a response, tone of voice" },
+      { "source": "State license lookup", "look_for": "license status and type, by business name" },
+      { "source": "Competitors nearby", "look_for": "prices and offers customers compare against" }
+    ]
+  }
+}

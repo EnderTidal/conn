@@ -1,0 +1,32 @@
+{
+  "note": "The in-app Roadmap (Roadmap page, conn_roadmap_read). Edit it here, in code. Item ids are stable: votes are kept by id. Built: done and tested, live once deployed.",
+  "columns": [
+    { "id": "live", "title": "Live", "blurb": "Working today." },
+    { "id": "built", "title": "Built, deploying soon", "blurb": "Done and tested. Live once deployed." },
+    { "id": "next", "title": "Next", "blurb": "What we are building now and next." },
+    { "id": "later", "title": "Later", "blurb": "Planned, not started." }
+  ],
+  "items": [
+    { "id": "bridge-keys", "column": "live", "title": "One key per bot", "body": "Each bot connects with a one-time code and gets its own key. Revoke any bot at once." },
+    { "id": "master-key-login", "column": "live", "title": "Master key and owner sign-in", "body": "One master key for the AI in charge, shown once, rotate any time. Username and password sign-in for you." },
+    { "id": "mcp-board", "column": "live", "title": "A board your AI builds", "body": "Dials, scoreboard tiles, gears and a leaderboard, built through MCP in plain words. Night and day mode." },
+    { "id": "groups-database", "column": "live", "title": "Groups and the Database page", "body": "Groups (roles) decide which facts a bot sees. The Database page shows everything Conn holds; you approve suggested facts." },
+    { "id": "check-ins", "column": "live", "title": "Check-in times and silent-bot flags", "body": "Each bot checks in on its own schedule. Miss about 3 and it is flagged silent and its work goes back in the queue." },
+    { "id": "organizations", "column": "live", "title": "Organizations", "body": "Several organizations in one account, each with its own bots, groups, facts and tasks, plus one scoreboard for all of them." },
+    { "id": "audit-trail", "column": "live", "title": "Audit trail", "body": "Every change: who, what, when and where, with before and after. Rows are never edited or deleted. CSV download." },
+    { "id": "files-tables", "column": "live", "title": "Files and tables from bots", "body": "Bots hand in spreadsheets, PDFs and images with their results (1.5 MB a file), and Conn can email them to you." },
+    { "id": "product-data-surveys", "column": "live", "title": "Opt-in product data and surveys", "body": "Off unless you turn it on. Counts only, never your data. A short survey at most once a month." },
+    { "id": "beta-accounts", "column": "live", "title": "Accounts and the hosted beta", "body": "Sign up on the site, free during the beta. Your own bots, keys and data, walled off from every other account. Password reset by email." },
+    { "id": "archive-bots", "column": "live", "title": "Archive and delete bots", "body": "Split active and inactive bots. Archive keeps the history; delete only after archive." },
+    { "id": "approval-rules", "column": "live", "title": "Approval rules", "body": "Say which kinds of work need your OK, such as money or anything a customer sees, per organization and per group. A result with proof can also be accepted with no review. You accept held work on its task page." },
+    { "id": "resource-locks", "column": "live", "title": "Resource locks", "body": "A bot takes a named lock, such as a browser or a document, for a lease of up to an hour, so two bots never work on the same thing at once. You can see and break locks." },
+    { "id": "task-chains", "column": "live", "title": "Task chains", "body": "Hand work from bot to bot in up to 10 steps. When a step is accepted, the next bot gets its own task with the result in its brief. A failed or cancelled step stops the chain." },
+    { "id": "owner-alerts", "column": "live", "title": "Owner alerts and account delete", "body": "An email when a bot goes quiet, with a switch to turn it off. Delete your account with a 7-day grace, then every row of it is gone." },
+    { "id": "usage-caps", "column": "live", "title": "Per-bot usage caps", "body": "A daily task cap and a daily spend cap for each bot, so no bot burns through your AI budget. Briefs stay short: a task can name only the facts it needs." },
+    { "id": "spend", "column": "live", "title": "Spend on the board", "body": "What each bot reports it spent and used, today, this week and this month, on the board and the Database page, with a CSV. Reported by the bot, not measured by Conn." },
+    { "id": "data-sources", "column": "live", "title": "Data sources and API hookups", "body": "Store an outside API key once, at the organization. Groups get read or update access to it. Conn makes the call and adds the key, so a bot never sees it. Every call is audited." },
+    { "id": "persistent-bot", "column": "live", "title": "A keep-running bot template", "body": "A ready setup that keeps a bot alive and checking in on its own schedule." },
+    { "id": "task-chat-logs", "column": "next", "title": "Chat logs per task (proposed)", "body": "See the back and forth on each task in one place. Still proposed: tell us if you want it." },    { "id": "connector-sign-in", "column": "later", "title": "Sign in from your AI app", "body": "Add Conn as a connector in your AI app and sign in there, with no key to paste." },
+    { "id": "bigger-files", "column": "later", "title": "Larger file storage", "body": "Room for bigger files from bots than 1.5 MB each." }
+  ]
+}

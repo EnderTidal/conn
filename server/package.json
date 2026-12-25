@@ -1,0 +1,29 @@
+{
+  "name": "conn-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Conn core server: command a fleet of AI bots through one bridge key per bot.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/node-main.mjs",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.mjs\"",
+    "demo": "node --disable-warning=ExperimentalWarning scripts/demo.mjs",
+    "setup": "node --disable-warning=ExperimentalWarning scripts/setup.mjs",
+    "owner": "node --disable-warning=ExperimentalWarning scripts/owner.mjs",
+    "test:worker": "node --disable-warning=ExperimentalWarning cloudflare/test/live.mjs",
+    "keep-running": "node --disable-warning=ExperimentalWarning scripts/keep-running.mjs",
+    "setup-link": "node --disable-warning=ExperimentalWarning scripts/setup-link.mjs",
+    "embed-report": "node scripts/embed-report.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "wrangler": "^4.177.0"
+  }
+}

@@ -1,0 +1,48 @@
+# Conn on Cloudflare Workers. Built locally, NOT deployed.
+# Deploy steps, in order, only on the owner's OK: ../../stages/09-hosted-deploy/CONTRACT.md
+# Local run with no Cloudflare account: npm run test:worker (in server/).
+
+name = "conn"
+main = "src/worker.mjs"
+compatibility_date = "2025-09-01"
+compatibility_flags = ["nodejs_compat"]
+
+# No *.workers.dev address. The only public address will be the custom domain below.
+workers_dev = false
+
+# Your own custom domain, if you have one (hosted Conn uses conningtower.app):
+# [[routes]]
+# pattern = "your.domain.example"
+# custom_domain = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "conn"
+# Replace with the id printed by: npx wrangler d1 create conn
+database_id = "REPLACE-with-your-d1-database-id"
+migrations_dir = "migrations"
+
+[[durable_objects.bindings]]
+name = "TASK_QUEUE"
+class_name = "TaskQueue"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TaskQueue"]
+
+# "Email me files from bots": sends from files@conningtower.app. No destination_address, so it can go
+# to any verified Email Routing address; Conn only ever sends to the owner's account email.
+[[send_email]]
+name = "MAILER"
+
+# The silent-bot check (core.sweep) every minute.
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+CONN_SILENT_MINUTES = "15"
+# The beta cap: how many accounts may exist, the admin's included. The Admin page can change it.
+CONN_MAX_ACCOUNTS = "2"
+
+# The commander key is a secret, never in this file:
+#   npx wrangler secret put CONN_COMMANDER_KEY
